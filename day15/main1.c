@@ -218,6 +218,25 @@ void insert_sorted(Node **head, int value)
   current->next = new_node;
 }
 
+// task 9 reverse_list.
+
+void reverse_list(Node **head)
+{
+
+  Node *current = *head;
+  Node *prev = NULL;
+  Node *next;
+
+  while (current != NULL)
+  {
+    next = current->next;
+    current->next = prev;
+    prev = current;
+    current = next;
+  }
+  *head = prev;
+}
+
 int main(void)
 {
 
@@ -235,6 +254,8 @@ int main(void)
   insert_sorted(&f, 3);
   insert_sorted(&f, 9);
   insert_sorted(&f, 4);
+
+  reverse_list(&f);
   /*
     append(&f, x);
     append(&f, y);
