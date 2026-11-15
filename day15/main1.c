@@ -58,6 +58,7 @@ void print_list(Node *head)
     current = current->next;
   }
 }
+// task 1 return quantity of blocks.
 int list_length(Node *head)
 {
   Node *current;
@@ -71,7 +72,7 @@ int list_length(Node *head)
   }
   return count;
 }
-
+// task 2 Return 1 if value is present or 0 if value is absent.
 int search(Node *head, int value)
 {
   Node *current;
@@ -88,6 +89,9 @@ int search(Node *head, int value)
   }
   return 0;
 }
+
+// task 3 return address of block which has the max value
+// or NULL for empty list.
 
 Node *max_value(Node *head)
 {
@@ -110,6 +114,7 @@ Node *max_value(Node *head)
 
   return max;
 }
+// task 4 insert block to the front.
 
 void prepend(Node **head, int value)
 {
@@ -118,7 +123,7 @@ void prepend(Node **head, int value)
   new_node->next = *head;
   *head = new_node;
 }
-
+// task 5 delete first block.
 void delete_first(Node **head)
 {
   if (*head == NULL)
@@ -130,7 +135,7 @@ void delete_first(Node **head)
   free(current);
   *head = next;
 }
-// task 6;
+// task 6 get the value from linked list and return 1 or 0;
 
 int get_at(Node *head, int value, int *data)
 {
@@ -157,7 +162,7 @@ int get_at(Node *head, int value, int *data)
   }
 }
 
-// task 7 delete_value
+// task 7 delete the block with the search value.
 
 void delete_value(Node **head, int value)
 {
@@ -190,56 +195,87 @@ void delete_value(Node **head, int value)
   }
 }
 
+// task 8 insert ascending sorted value 1-2-3-4-5.
+
+void insert_sorted(Node **head, int value)
+{
+  Node *current = *head;
+  if (*head == NULL || current->data > value)
+  {
+    prepend(head, value);
+    return;
+  }
+
+  Node *next = current->next;
+  while (next != NULL && next->data <= value)
+  {
+    current = current->next;
+    next = current->next;
+  }
+
+  Node *new_node = create_node(value);
+  new_node->next = next;
+  current->next = new_node;
+}
+
 int main(void)
 {
 
-  int x = 3;
+  /*int x = 3;
   int y = 7;
   int z = 1;
   int i = 5;
-  int t = 2;
-  int c = 3;
-
+  //int t = 2;
+  //int c = 3;
+*/
   Node *f = NULL;
 
-  append(&f, x);
-  append(&f, y);
-  append(&f, z);
-  append(&f, i);
+  insert_sorted(&f, 5);
+  insert_sorted(&f, 1);
+  insert_sorted(&f, 3);
+  insert_sorted(&f, 9);
+  insert_sorted(&f, 4);
+  /*
+    append(&f, x);
+    append(&f, y);
+    append(&f, z);
+    append(&f, i);
+    */
+
   // prepend(&f, t);
   // prepend(&f, c);
 
   // delete_first(&f);
 
-  delete_value(&f, 3);
- 
+  // delete_value(&f, 3);
 
-  Node *max = max_value(f);
+  // Node *max = max_value(f);
 
   print_list(f);
 
-  printf("Number of blocks : %d\n", list_length(f));
+  // printf("Number of blocks : %d\n", list_length(f));
 
-  printf("Data inside : %d\n", search(f, -5));
+  // printf("Data inside : %d\n", search(f, -5));
 
-  if (max == NULL)
-  {
-    printf("The list is empty.\n");
-  }
-  else
-  {
-    printf("max number : %d\n", max->data);
-  }
+  /* if (max == NULL)
+   {
+     printf("The list is empty.\n");
+   }
+   else
+   {
+     printf("max number : %d\n", max->data);
+   }
 
-  int result = 0;
-  if (get_at(f, 2, &result) == 1)
-  {
-    printf("Result :%d\n", result);
-  }
-  else
-  {
-    printf("we don`t have such number=(\n");
-  }
+   int result = 0;
+   if (get_at(f, 2, &result) == 1)
+   {
+     printf("Result :%d\n", result);
+   }
+   else
+   {
+     printf("we don`t have such number=(\n");
+   }
+     */
 
   free_list(&f);
 }
