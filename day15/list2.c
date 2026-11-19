@@ -47,7 +47,7 @@ void push_front(List *list, int value)
   new_node->prev = NULL;
 
   List *current = list;
-  if(current->head == NULL)
+  if (current->head == NULL)
   {
     current->head = new_node;
     current->tail = new_node;
@@ -64,10 +64,10 @@ void push_front(List *list, int value)
 // Print values from head to tail.
 void print_forward(List list)
 {
-  Node* current = list.head;
-  while(current != NULL)
+  Node *current = list.head;
+  while (current != NULL)
   {
-    printf("%d\n",current->data);
+    printf("%d\n", current->data);
     current = current->next;
   }
 }
@@ -75,30 +75,11 @@ void print_forward(List list)
 void print_backward(List list)
 {
   Node *current = list.tail;
-  while(current != NULL)
+  while (current != NULL)
   {
     printf("%d\n", current->data);
     current = current->prev;
   }
-}
-
-
-
-// Free all nodes and reset list to empty (head = tail = NULL, size = 0).
-void free_list(List *list)
-{
-  Node *current = list->head;
-
-  while(current != NULL)
-  {
-    Node* next = current->next;
-    free(current);
-    current = next;
-  }
-  list->head = NULL;
-
-  list->tail = NULL;
-  list->size = 0;
 }
 
 // Delete Node task 3.
@@ -111,29 +92,87 @@ void free_list(List *list)
 
 void delete_node(List *list, Node *n)
 {
-  if(list->tail == n && list->head == n )
+  if (list->tail == n && list->head == n)
   {
     list->head = NULL;
     list->tail = NULL;
   }
-  else if(list->head == n)
+  else if (list->head == n)
   {
     list->head = n->next;
     n->next->prev = NULL;
   }
-  else if(list->tail == n)
+  else if (list->tail == n)
   {
     list->tail = n->prev;
     n->prev->next = NULL;
   }
   else
   {
-  n->prev->next = n->next;
-  n->next->prev = n->prev;
+    n->prev->next = n->next;
+    n->next->prev = n->prev;
   }
   list->size--;
   free(n);
+}
+// Insert block after N.
+void insert_after(List *list, Node *n, int value)
+{
+  Node *new_node = malloc(sizeof(Node));
 
+  if (new_node == NULL)
+    exit(1);
+
+  new_node->data = value;
+  new_node->prev = n;
+
+  if (n == list->tail)
+  {
+    n->next = new_node;
+    new_node->next = NULL;
+    list->tail = new_node;
+  }
+  else
+  {
+    new_node->next = n->next;
+    n->next->prev = new_node;
+    n->next = new_node;
+  }
+
+  list->size++;
+}
+
+// Delete the first node whose data equals value (does nothing if not found).
+void delete_value(List *list, int value)
+{
+  Node *current = list->head;
+
+  while (current != NULL)
+  {
+    if (current->data == value)
+    {
+      delete_node(list, current);
+      return;
+    }
+    current = current->next;
+  }
+}
+
+// Free all nodes and reset list to empty (head = tail = NULL, size = 0).
+void free_list(List *list)
+{
+  Node *current = list->head;
+
+  while (current != NULL)
+  {
+    Node *next = current->next;
+    free(current);
+    current = next;
+  }
+  list->head = NULL;
+
+  list->tail = NULL;
+  list->size = 0;
 }
 
 int main(void)
@@ -155,25 +194,28 @@ int main(void)
   b.prev = &a;
   c.prev = &b;
 */
-  List list;              // Start with an empty list.
+  List list; // Start with an empty list.
   list.head = NULL;
   list.tail = NULL;
   list.size = 0;
 
   // List: 5 10 20 30 40
-  push_front(&list, 5);    // 5 becomes the new head.
+  push_front(&list, 5); // 5 becomes the new head.
 
-  push_back(&list, 10);   // Add block to the tail.
-  push_back(&list, 20);   // Add block to the tail.
+  push_back(&list, 10); // Add block to the tail.
+  push_back(&list, 20); // Add block to the tail.
   push_back(&list, 30);
   push_back(&list, 40);
 
-  delete_node(&list,list.head);    // Test: delete head. Expected: 10 20 30 40
+  delete_value(&list, 99);
 
+  // insert_after(&list, list.tail, 25);
 
-  print_forward(list);      
+  // delete_node(&list, list.head); // Test: delete head. Expected: 10 20 30 40
 
-  //print_forward(_) manually 
+  print_forward(list);
+
+  // print_forward(_) manually
 
   /*Node *current = list.head;
 
@@ -183,12 +225,12 @@ int main(void)
     current = current->next;
   } */
 
-  printf("\n");  // Space between printing. 
+  printf("\n"); // Space between printing.
 
-  print_backward(list); 
+  print_backward(list);
 
-  // print_backward manually. 
-  /* 
+  // print_backward manually.
+  /*
   current = list.tail;
 
   while (current != NULL)
@@ -197,10 +239,11 @@ int main(void)
     current = current->prev;
   } */
 
-  printf("Size of list : %d\n", list.size); // print actual blocks counter. Expected: 4
-                    
-  free_list(&list);       // Clean after malloc
+  printf("Size of list : %d\n",
+         list.size); // print actual blocks counter. Expected: 4
 
-  
-  printf("Size of list : %d\n", list.size); //print counter after free_list. Expected: 0
+  free_list(&list); // Clean after malloc
+
+  printf("Size of list : %d\n",
+         list.size); // print counter after free_list. Expected: 0
 }
