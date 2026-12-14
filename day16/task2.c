@@ -71,18 +71,37 @@ void free_list(Stack *head)
   head->top = NULL;
 }
 
+bool stack_pop(Stack *s, int *out)
+{
+  if (stack_is_empty(s))
+  {
+    return false;
+  }
+
+  Node *old = s->top;
+  *out = old->data;
+  s->top = old->next;
+  free(old);
+  return true;
+}
 int main(void)
 {
   Stack f;
   stack_init(&f);
 
-  stack_push(&f,1);
-  stack_push(&f,2);
-  stack_push(&f,3);
+  stack_push(&f, 1);
+  stack_push(&f, 2);
+  stack_push(&f, 3);
 
   stack_print(&f);
+
+  while (!stack_is_empty(&f))
+  {
+    int pop_number;
+
+    stack_pop(&f, &pop_number);
+    printf("\n");
+    printf("Pop_number : %d\n", pop_number);
+  }
   free_list(&f);
-
-
-
 }
